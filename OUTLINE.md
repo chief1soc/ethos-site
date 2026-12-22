@@ -1,20 +1,29 @@
-# Ethos Creative Works — Master Outline
+# Ethos Creative Works — Studio Outline
 
-## Thesis
-Ethos Creative Works is an active independent publishing house and creative studio building print-ready books, coloring books, and merchandise—funding ongoing studio operations and long-term R&D through retail sales and fixed-term sponsor ad placements.
+## Opening Thesis
 
-## The Three Lanes
-1. **Publishing House (Active)**
-   - Lead titles: *Dino Dentist* (children's series + activity bundles) and *Harold & the Tier 13 Bunker* (standalone pre-AI WWII sci-fi novel, kept strictly separate from children's IP).
-   - Space & adventure printable coloring books ($5.99 PDFs now; hardcover collector's edition in a later phase).
-   - Merch: hats, shirts, stickers, and Ethos socks.
-2. **Science & Tech R&D (Active Prototypes & IP Cards)**
-   - High-level public concept cards (no proprietary schematics): Project Reef-Node, satellite concepts, robotic greenhouse, and security systems.
-   - Software tools: *Red Alert* (1996) Chrome Side Panel blitz extension, rewards-based nav/traffic app, and Uber Eats mileage/pay audit agent.
-3. **Concept Lab (Simulators — Not Active Operating Companies)**
-   - **Ironwood Timber** and **1746 Shipping** interactive business simulators and long-term capital models. Not open investment rounds or active operations.
+Ethos Creative Works (ECW) is a curator-led, multi-artist publishing collective and creative studio built around human-originated stories, books, and art—with a long-term mission of funding future space and science-driven projects through media and merchandising. Official launch target: January 1, 2027.
 
-## Sponsor / Ad-Placement Model
-- **Rate:** $100/month or $1,000/year (invoiced via PayPal Business / Patreon tier).
-- **What Sponsors Buy:** Fixed-term footer badge placement + hover speech-bubble bio on `ethos-site` (comparable to a digital billboard or YouTube sponsor spot).
-- **What Sponsors Do NOT Buy:** No equity, profit share, voting rights, or ownership interest in Ethos Creative Works or any concept venture.
+## Core Lanes
+- Publishing House: Books, stories, poetry, and contributor submissions (human-originated creative work; separate IP boundaries for projects such as Harold / Tier 13 and Dino Dentist).
+- Science & Tech R&D: High-level public notes and early research concepts (kept clearly separated from finished publishing IP and active claims).
+- Concept Lab: Experimental creative concepts and incubated worlds under strict lane separation.
+
+## Brand & IP Firewall (Do Not Blend)
+- Ethos Creative Works (ECW): Primary umbrella and space/sci-fi creative hub.
+- Ironwood Timber Co.: Separate incubated timber/forestry concept lane.
+- 1746 Maritime Shipping / 1746 Shipping Co.: Separate maritime/cargo concept lane (Charleston, SC to St. Thomas; no Long Beach references; no compass/maritime marks on ECW rocket/space merch).
+- Orbital Hive: Separate, future, unlaunched concept brand (automated, Earth-controlled only; no humans in space, no active aerospace/military claims, no "Ethos Space Command" blending).
+- Story & Family Separation: Keep Harold / Tier 13 distinct from Dino Dentist and other children's books; never mix fictional lore with real family members.
+
+## Human-First Creator Pledge & Ops Flywheel
+- Published stories, poems, books, and art are human-originated.
+- AI is restricted to behind-the-scenes operations, auditing, and tooling (Interview → Suggest → Build & Approve → Learn & Lock), with human sign-off required before file edits, exports, or external actions.
+
+## Sponsorship & Advertising Terms
+- Sponsor placements are fixed-term advertising and brand support only.
+- Sponsors receive zero equity, profit share, voting rights, or ownership interest in Ethos Creative Works or any separate concept lanes.
+
+## Pre-Launch Status
+- Merchandise is not yet available for direct checkout until launch batches and fulfillment are confirmed.
+- Search indexing remains on `noindex` until public launch.
