@@ -2285,7 +2285,26 @@
                 <span class="eye-by">Published by Ethos Creative Works</span>
               </span>
             </a>
+
+            <!-- Iron and Acre. Turn this into a link when the Steam page is up. -->
+            <div id="gameCard" class="card-surface">
+              <img src="iron-and-acre.jpg" width="1280" height="640" alt="Iron and Acre: an old red truck comes up a country road through fall hills at sunset">
+              <div class="game-words">
+                <span class="mono game-tag">The game</span>
+                <span class="mono game-soon">Coming soon</span>
+                <p>An old red truck, a farm in the holler, and a whole lot of back roads.</p>
+                <span class="game-by">Published by Ethos Creative Works</span>
+              </div>
+            </div>
             <style>
+              @media (min-width:1024px){section[data-hero="main"]>div>.grid{grid-template-rows:auto 1fr}}
+              #gameCard{margin-top:20px;max-width:42rem;overflow:hidden;padding:0;color:#cbd5e1}
+              #gameCard img{display:block;width:100%;height:auto}
+              #gameCard .game-words{padding:18px 22px 20px;display:grid;grid-template-columns:1fr auto;gap:8px 16px;align-items:center;font-size:15px;line-height:1.6}
+              #gameCard p{margin:0;grid-column:1/-1;font-size:17px;color:#fff}
+              #gameCard .game-tag{color:#d4af37;font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.05em}
+              #gameCard .game-soon{color:#f4d672;border:1px solid rgba(212,175,55,.45);border-radius:999px;padding:3px 12px;font-size:12px;font-weight:700}
+              #gameCard .game-by{grid-column:1/-1;color:#94a3b8;font-size:13px}
               #eyeCard{display:flex;align-items:center;gap:24px;margin-top:36px;padding:22px;max-width:42rem;text-decoration:none;color:#cbd5e1;font-size:15px;line-height:1.6;transition:border-color .2s}
               #eyeCard:hover,#eyeCard:focus-visible{border-color:rgba(212,175,55,.6)}
               #eyeCard img{width:220px;height:220px;flex:none;max-width:100%}
