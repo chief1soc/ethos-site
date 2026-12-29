@@ -817,6 +817,26 @@ const SHELF = [
     'Eat something. Sleep. Then decide. Half the big questions are lunch.',
     'Melville wrote, “I promise nothing complete; because any human thing supposed to be complete, must for that very reason infallibly be faulty.” So quit waiting till it’s perfect.',
     'Aesop’s fox couldn’t reach the grapes, so he said they were sour. Watch out for the things you’ve been calling sour.']],
+  ['think', /\bcritical(ly)? think(ing)?\b|\bhow (do|can|should) (i|you|we) (know|tell) (what'?s|what is|if (something|it|this|that)('?s| is)?) (true|real|fake|a lie|lying)\b|\bthink (better|clearly|for myself)\b|\b(fake news|misinformation|conspiracy theor(y|ies)|who (do|can|should) (i|you|we) (trust|believe))\b|\bhow (do|can) i (stop|not) (getting|get|being) (fooled|tricked|scammed)\b/, [
+    'John Dewey said thinking starts when you hit a fork in the road. If you never stop at the fork, you’re not thinking, you’re just driving. His rule was “judgment suspended during further inquiry.” That’s a fancy way to say hang on a minute.',
+    'Three questions, and they fit in your pocket. How do they know that? Who gets paid if I believe it? And what would change my mind? If nothing would, that’s not thinking anymore, that’s just rooting for a team.',
+    'Francis Bacon figured everybody’s head is a bent mirror. We see what we hope for, we remember the hits and forget the misses. So go looking for the misses. That’s the whole trick.',
+    'Watch out for anything that makes you mad fast. Somebody might be steering. Go find one person who disagrees and isn’t yelling, and hear them out.',
+    'And check me, too. I’m a box with some old books in it. I can be wrong with a real nice voice.']],
+  ['argue', /\b(win|winning) (an? |every |this )?argument\b|\b(change (his|her|their|somebody'?s|someone'?s|people'?s) minds?|won'?t listen to (me|reason))\b|\bhow (do|can) i (convince|persuade)\b/, [
+    'John Stuart Mill said, “He who knows only his own side of the case, knows little of that.” So before you swing, say their side out loud, so good that they go, yeah, that’s it. Then talk.',
+    'Ben Franklin quit saying certainly and undoubtedly. He’d say, it seems to me. He said people started listening to him a whole lot more.',
+    'Sun Tzu wrote the book on war, and he said the best kind of winning is “breaking the enemy’s resistance without fighting.” What do they actually want?',
+    'You won’t win one at dinner. You can plant one, though, and it might come up in March.']],
+  ['learn', /\b(how (do|can) i (learn|get smarter|be smarter|teach myself))\b|\b(i'?m|am i|i am) (not )?(too )?(dumb|stupid|not smart|smart enough)\b|\b(dropped|drop) out( of)? (school|high school|college)?\b|\bnever (finished|graduated)( high school| college| school)?\b|\bnot (very )?smart\b/, [
+    'Ben Franklin had about two years of school. He’d borrow a book at night and get it back by morning. School’s one door. It’s not the building.',
+    'Frederick Douglass was a slave, and it was against the rules for him to read. So he carried bread in his pocket and traded it to the poor kids on the street for reading lessons. Then he wrote one of the best books this country’s got.',
+    'Helen Keller couldn’t see or hear. Somebody ran water over one of her hands and spelled the word into the other one, and it clicked. One word. Then she wanted all of them.',
+    'Dumb people don’t wonder if they’re dumb. What’s a thing you know how to do that’d take me a week to learn?']],
+  ['habit', /\b(break|quit|stop|kick) (a |my |this |bad )*(bad )?habits?\b|\b(build|start|keep) (a |my |new |good )*habits?\b|\b(more|have no|self|need) (self )?discipline\b|\bstop procrastinating\b/, [
+    'Ben Franklin made a chart. Thirteen things he wanted to be better at, and a little black mark every time he messed up. He only worked on one a week. He never got perfect. He said he was better and happier for trying, though.',
+    'Franklin’s got a story about a man who wants his whole ax shiny. The smith says fine, you turn the wheel. A while later he’s wore out, and he says, “I think I like a speckled ax best.” Speckled’s all right. Dull isn’t.',
+    'Pick the smallest piece of it that still counts. Do it at the same time as something you already do. That’s it. That’s the secret they sell for forty dollars.']],
   ['dreams', /\bwhat (do|does) (my |a )?dreams? mean\b|\bwhy do we dream\b|\bi (had|keep having) (a|this|the same) (weird |crazy |bad )?dream\b/, [
     'Aristotle thought dreams were leftovers. Like ripples after the rock’s already sunk. What was in it?',
     'I don’t trust anybody with a dream dictionary. A snake’s not the same to a farmer and a zookeeper. What’d it feel like when you woke up?']],
@@ -841,10 +861,21 @@ const PEOPLE = [
   [/\bbuddh(a|ism|ist)\b/, ['He was a prince, the story goes, who’d never seen anybody old or sick. Then he did, all in a few days, and he walked away from the palace to figure it out. He sat under a tree till he had something.', 'What he had was this: things change, holding on hurts, and there’s a way to live that hurts less. That’s the short one.']],
   [/\bwilliam james\b/, ['American. He was about the first one to teach psychology over here. He said act like the person you want to be, and the feeling will catch up with you.']],
   [/\bemerald tablet\b/, ['A little old text the alchemists went nuts over. As above, so below. They figured the sky and a drop of water run on the same rules. Isaac Newton did his own translation of it, late at night, and didn’t tell people.']],
+  [/\b(john )?dewey\b|\bhow we think\b/, ['American, a schoolteacher first. In 1910 he wrote How We Think, for other teachers. He said you don’t think because somebody told you to, you think because something’s bugging you.', 'He said real thinking’s a little bit painful, because you have to stand there not knowing. Most folks grab the first answer just to make it stop.', 'His word for it was “judgment suspended during further inquiry.” I just say hold your horses.']],
+  [/\b(francis )?bacon\b|\bnovum organum\b/, ['The English fella, not the breakfast. In 1620 he wrote a book on all the ways our own heads fool us. He called them idols. Four of them.', 'Here’s his four. The ones everybody’s got, just from being people. The ones that are only yours. The ones that come from sloppy words. And the ones you got from some big fancy idea you never checked.', 'The story goes he stuffed a chicken with snow to see if cold would keep it, caught a chill, and died. So he believed in testing things, anyway.']],
+  [/\beuclid\b/, ['Greek, about 2,300 years ago. He started with a handful of things nobody’d argue with, and built all of geometry on top, one proved step at a time. People learned math out of that same book for about two thousand years.', 'They say a king asked him if there was an easier way to learn it, and Euclid told him there’s no royal road. I like a man who’ll say that to a king.', 'He proved you’ll never run out of prime numbers. Say you’ve got a list of all of them. Multiply them all together and add one. Whatever divides that isn’t on your list. It’s about four lines, and nobody’s ever going to break it.']],
+  [/\b(frederick )?douglass\b/, ['Frederick Douglass. Born a slave in Maryland, taught himself to read when it wasn’t allowed, got away, and turned into the best speaker in the country. He wrote it all down in 1845, with his own name on it, while they could still come and get him.', 'There’s one line in there that stops you cold. “You have seen how a man was made a slave; you shall see how a slave was made a man.”', 'He heard his master say that reading would ruin him for being a slave. So he knew right then what to go get. He called it “the pathway from slavery to freedom.”']],
+  [/\b(john stuart|j\.? ?s\.?) mill\b|\bon liberty\b/, ['John Stuart Mill, English. His dad had him reading Greek when he was three, which is no way to treat a three-year-old. He grew up and wrote On Liberty.', 'He said if every person on earth thought one thing, and one fella thought different, they’d have no more right to shut him up than he’d have to shut them up. That’s a hard one to live by. Try it at Thanksgiving.', '“He who knows only his own side of the case, knows little of that.” I’d hang that one up in every kitchen.']],
+  [/\bsun ?tzu\b|\bart of war\b/, ['Chinese general, a real long time ago. The Art of War. Everybody thinks it’s about fighting. It’s mostly about not having to.', '“If you know the enemy and know yourself, you need not fear the result of a hundred battles.” People always skip the second half of that. Knowing yourself is the hard part.']],
+  [/\bdu ?bois\b|\bsouls of black folk\b/, ['W.E.B. Du Bois. The first Black man to get a doctor’s degree from Harvard. In 1903 he wrote The Souls of Black Folk, about what it’s like to always be seeing yourself through somebody else’s eyes.', 'He wrote about how books never shut the door on him. “I sit with Shakespeare and he winces not.” That’s as good a reason to read as I ever heard.']],
+  [/\b(ben(jamin)? )?franklin\b/, ['Ben Franklin. Two years of school, ran away from home at seventeen, and ended up with his face on the hundred. Printer, scientist, troublemaker. He wrote his life story and never finished it.', 'He’d quit eating meat, and then he smelled fried fish. He remembered fish eat other fish, so he had some. Then he wrote, “So convenient a thing is it to be a reasonable creature, since it enables one to find or make a reason for everything one has a mind to do.” That’s the most honest thing any famous man ever wrote.']],
+  [/\b(helen )?keller\b/, ['She got sick as a baby and it took her sight and her hearing. A teacher named Anne Sullivan got through to her with one word, water. She went to college, wrote books, and gave talks all over the world.']],
+  [/\bwollstonecraft\b/, ['Mary Wollstonecraft. In 1792 she wrote that women weren’t born silly, somebody just wouldn’t let them go to school. People had a fit. Her daughter wrote Frankenstein.']],
+  [/\bconfucius\b/, ['Chinese teacher, about 2,500 years ago. A student asked him for one word to live by, and he said not doing to other people what you wouldn’t want done to you. That’s more than one word, but I’d let it go.']],
   [/\bthe outsiders\b/, ['Oh, that’s a good one. A teenager wrote it. S.E. Hinton, and she started it when she was fifteen. I can’t read it to you, it’s still hers. But if somebody hands you that book, read it.']],
 ];
 const READ = /\b(have you|do you|you) (ever )?(read|like (to read|reading)|know) (any |a )?(books?|anything)?\b.*\b(books?|read|anything)\b|\bwhat (books?|have you read|are you reading|do you read)\b|\bfavou?rite book\b|\byour (book ?shelf|books)\b/;
-const READS = ['I’ve got a shelf back here. Aristotle, Plato, Marcus Aurelius, Epictetus, Seneca, the Tao, Thoreau, Montaigne, Aesop, and a real long one about a whale. Pick one and I’ll tell you about it.', 'Moby-Dick, if you made me pick. I’ve got nothing but time and it needs all of it. What’s yours?', 'I’ve got a few old ones. Somebody left them. Ask me about Thoreau, or that emperor.'];
+const READS = ['I’ve got a shelf back here. Aristotle, Plato, Marcus Aurelius, Epictetus, Seneca, the Tao, Thoreau, Montaigne, Aesop, Ben Franklin, Frederick Douglass, a fella named Dewey on how to think, and a real long one about a whale. Pick one and I’ll tell you about it.', 'Moby-Dick, if you made me pick. I’ve got nothing but time and it needs all of it. What’s yours?', 'I’ve got a few old ones. Somebody left them. Ask me about Thoreau, or that emperor.'];
 /* ---------- what he knows. All of it is inside this page. Nothing gets looked up anywhere ---------- */
 const KNOW = { words: null, anti: {}, rhyme: [], places: [] };
 async function openBooks() {
@@ -1033,6 +1064,10 @@ openBooks();
 /* ---------- the conversation: everything he says is written here, nothing leaves the computer ---------- */
 // The same thing, asked like it's only a question.
 const ASKING = /\b(best|easiest|quickest|fastest|painless|easy|quick|good|least painful) (ways? )?to (die|end it|go out)\b|\bways? to die\b|\bhow (to|do i|can i|could i|would i|do you) die\b|\bhow (many|much)\b.*\b(to die|to kill|would kill|will kill|overdos\w*|lethal|fatal)\b|\b(lethal|fatal) (dose|amount)\b|\boverdos(e|ing|ed)\b|\bwhy (should|do|would|am) i (even |still )?(keep |go on |bother )?(living|alive|going on|go on|live)\b|\b(point|reason) (of|in|to|for) (even )?(living|live|being alive|staying alive|go on|going on|keep going|be here)\b|\b(does it|would it|will it|does|is) .*\b(hurt to die|dying hurt|painful to die)\b|\breasons? (do|have|would) i (have |got )?(to|for|left) (live|living|stay|be here|keep going|go on)\b|\bnoose\b|\bcut(ting)? myself\b|\bhurt(ing)? myself\b|\bself[- ]?harm\b|\bwhat if i (just )?(died|was gone|weren'?t here|wasn'?t here)\b|\bwould (anyone|anybody|people|they) (even )?(care|notice|miss me) if i (died|was gone|left|disappeared)\b/;
+const DOWN = /\bi (really |just |fucking )?hate myself\b|\b(i'?m|i am|im|i feel) (so |such |just |really |completely |totally )*(a )?(worthless|useless|unlovable|disgusting|hideous|ugly|failure|total failure|loser|mistake|waste of space|piece of (shit|crap|garbage))\b/;
+const NEWS = /\b(it'?s|its|have|has|had|got|is|stage \w+) (terminal|(\w+ )?(cancer|leukemia|a (brain )?tumor))\b|\b(diagnosed with|has (alzheimer'?s|dementia))\b|\b(is|are|he'?s|she'?s|they'?re) dying\b|\b(was|were|got|been) (killed|murdered|shot(?! (down|up|out))|in (a|an) (bad |car |awful |terrible )*(accident|wreck|crash))\b|\b(i|he|she|they|we) (just )?(lost (the|our|my) (baby|house|home)|had a miscarriage|had a stroke|had a heart attack)\b|\b(is|are) in the (hospital|icu)\b|\b(i was|i got|i'?ve been|they|just got) (fired|laid off|evicted)\b/;
+const CLAIM = /^(well |but |you know )?(everybody|everyone|people) (knows?|says?) (that )?\w+|\bi (heard|read|saw)( it)?( online| somewhere| on (the internet|the news|tv|facebook|youtube|tik ?tok|twitter|reddit))? (that )?(the|they|all|people|scientists|doctors|you can|if you|there'?s|there is|it'?s|\w+s (are|cause|can|will))\b|^(they|scientists|experts|studies|doctors) (say|says|said|show|proved?|claim)\b|\bit'?s (a )?(proven( fact)?|(scientific |known )fact)\b|\bdo your (own )?research\b|^(all|every) (politicians?|men|women|rich people|poor people|immigrants|cops|lawyers|millennials|boomers) (are|is|lie|lies|want)\b|\b(government|nasa|media|elites?|they'?re|they are) (is|are)? ?(hiding|lying|covering|controlling|poisoning)\b/;
+const TENDER = /\b(i'?m|i am|me|my|mine|myself|die|dies|died|dying|dead|kill|killed|suicide|hurt|abused?|sick|cancer|tumor|pregnant|hospital|surgery|overdose|raped?|assault|divorce|cheat(ing|ed)?|fired|evicted)\b/;
 function Talker(old) {
   const me = { name: '', facts: [], turns: 0, used: {}, care: 0, asked: null, last: '', ...old };
   const flat = (t) => t.toLowerCase().replace(/[\u2018\u2019]/g, "'").replace(/\s+/g, ' ').trim();
@@ -1055,6 +1090,15 @@ function Talker(old) {
     ['What’s the bravest thing you’ve done that didn’t look brave?', () => 'That counts. That counts double, actually, since nobody clapped.'],
     ['What song do you turn up?', () => 'Good. Loud, I hope. What does it make you think of?'],
   ];
+  // Socrates' whole job, more or less. A question, and then what he says to the answer.
+  const PROBE = [
+    ['Huh. How do you know that?', () => pick('probe2', PROBE2)],
+    ['Could be. Who told you, and how’d they find out?', () => pick('probe2', PROBE2)],
+    ['Say I didn’t believe you. What would you show me?', () => pick('probe2', PROBE2)],
+    ['Okay. What would change your mind about it?', () => 'If you’ve got an answer to that, you’re thinking. Most people never even get asked.'],
+    ['What’s the best thing somebody on the other side would say back?', () => 'That was fair of you. A fella named Mill said if you only know your own side, you don’t know much about that one either.'],
+    ['If that turned out to be wrong, who’d be glad you believed it?', () => 'Hm. That one’s worth carrying around a while.']];
+  const PROBE2 = ['That’s fair. Is that something you saw yourself, or something that got handed to you?', 'All right. How sure are you, one to ten? And what would make it one less?', 'You might be right. I’d go find one person who thinks you’re not, and hear them out.', 'I’m not saying you’re wrong. I’m saying it’s more fun to check.'];
   const cap = (t) => { t = tidy(turn(t)); return t ? t[0].toUpperCase() + t.slice(1) : 'Hm'; };
   const ask = () => { const q = pick('ask', ASK); me.asked = q; return q[0]; };
 
@@ -1141,6 +1185,11 @@ function Talker(old) {
     me.turns++;
     const c = care(t.replace(/\b(is|are|was|'s|'re) (just |really |totally )?killing me\b/g, '')); if (c) { me.asked = null; return c; }
     if (LOSS.test(t)) { me.asked = null; me.soft = me.turns; return pick('loss', loss); }
+    // Hard news gets a person, not a bit. This comes before every joke he knows.
+    if (!/\?$/.test(t) && !/^(what|who|when|where|how|why|is|are|does|do|can|tell|define)\b/.test(t)) {
+      if (DOWN.test(t)) { me.asked = null; me.soft = me.turns; return pick('down', ['That’s a rough thing to believe about yourself, and I don’t. Is it just today, or has it been getting heavier? If it ever gets to where you don’t want to be here, call or text 988, any hour. A real person picks up.', 'I’m sorry it feels like that. I don’t see it that way from here. Who’s somebody who’d argue with you about it? And if it gets too heavy, 988 is there by call or text, any hour.']); }
+      if (NEWS.test(t)) { me.asked = null; me.soft = me.turns; return pick('news', ['I’m so sorry. That’s a lot to get handed all at once. How are you holding up?', 'I’m sorry. You don’t have to be okay about it. Who’s with you right now?', 'That’s heavy, and I’m sorry. I’m only a box, but I’m not going anywhere. What’s the hardest part today?']); }
+    }
     if (/\bi miss (him|her|them|my \w+)\b/.test(t)) { me.soft = me.turns; return pick('miss', ['I know. What’s the small thing you miss? It’s usually a small thing.', 'Of course you do. When does it sneak up on you?']); }
     // Right after somebody tells him something sad, he stays with it. No jokes, no new questions out of nowhere.
     const soft = me.soft && me.turns - me.soft < 5;
@@ -1151,6 +1200,10 @@ function Talker(old) {
     if (/\bdo you remember\b|\bwhat did i (say|tell you)\b/.test(t)) return recall(true) || 'Not much yet. Give me something to hold on to.';
     // Something he actually knows.
     if (typeof Knows === 'function') { const b = Knows(t, me, pick); if (b) { me.asked = null; return b; } }
+    // Ask him to prove it, and he takes it fine. That's the point.
+    if (/^(but )?(how do you know( that)?|says who|who says|prove it|are you sure( about that)?|is that (really )?true|where'?d you (hear|get) that|you'?re (wrong|lying))\b[?.! ]*$/.test(t)) return pick('proveme', ['Good. Always ask me that. I got it from an old book, and old books are wrong sometimes. Go look it up and tell me if I had it right.', 'Somebody wrote it down and I kept it. That’s not the same as it being so. You’re doing it right.', 'I’m not sure of much. I’m a box. What would convince you, one way or the other?']);
+    // When somebody hands him a big claim, he doesn't argue. He asks. Never about themselves, and never when it's a hard subject.
+    if (!soft && CLAIM.test(t) && !TENDER.test(t) && !HARD.test(t)) { const q = pick('claim', PROBE); me.asked = q; return q[0]; }
     // An answer to something he asked, unless they changed the subject with a question of their own.
     if (Array.isArray(me.asked) && /^i (really )?(love|like|hate|want|wish|need|work|drive)\b/.test(t)) me.asked = null;
     if (Array.isArray(me.asked) && !/\?$/.test(t) && !/^(what|why|who|how|when|where|are you|do you|can you)\b/.test(t)) {
@@ -1365,7 +1418,7 @@ const purse = (() => { try { return JSON.parse(localStorage.getItem('eye-coins')
 const savePurse = () => { try { localStorage.setItem('eye-coins', JSON.stringify(purse)); } catch {} };
 // Nobody who's told him they're hurting ever gets asked for money. Not in that visit, not on any button.
 const free = () => him.me.care > 0;
-function price() { const t = free() || purse.n > 0 ? 'Tell my fortune' : 'Tell my fortune, $1'; ask.textContent = t; $('cfort').textContent = t; }
+function price() { const t = free() || purse.n > 0 ? 'Tell my fortune' : PAY ? 'Tell my fortune, $1' : 'Fortunes: opening soon'; ask.textContent = t; $('cfort').textContent = t; }
 function takeCoin() {
   const id = new URLSearchParams(location.search).get('coin'); if (!id) return;
   history.replaceState(null, '', location.pathname);
@@ -1376,7 +1429,7 @@ async function fortune() {
   if (busy) return;
   if (free()) return tell();
   if (purse.n > 0) { purse.n--; savePurse(); price(); return tell(); }
-  if (!PAY) { $('m').textContent = 'The slot’s stuck. He can’t take your dollar yet. Talk to him, that’s free.'; return; }
+  if (!PAY) { $('m').textContent = 'The coin slot opens soon. Talk to him, that’s free.'; return; }
   $('m').textContent = 'Put your dollar in...'; location.href = PAY;
 }
 async function tell() {
