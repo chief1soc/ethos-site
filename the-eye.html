@@ -1413,7 +1413,7 @@ function mode(name) { document.body.dataset.mode = name; }
 function draw1() { const m = brain.lean(); if (!deck.length) deck = FORTUNES.map((_, i) => i); deck.sort(() => Math.random() - .5); const at = deck.map((i) => Math.random() + .45 * (m[FORTUNES[i][0]] || 0)), k = at.indexOf(Math.max(...at)); return FORTUNES[deck.splice(k, 1)[0]]; }
 
 /* ---------- a dollar a fortune. Talking to him is always free ---------- */
-const PAY = '';   // the Stripe payment link goes here. It sends people back to this page with ?coin={CHECKOUT_SESSION_ID}
+const PAY = 'https://buy.stripe.com/aFa8wO2Pi74AcGreouaVa00';   // the Stripe payment link goes here. It sends people back to this page with ?coin={CHECKOUT_SESSION_ID}
 const purse = (() => { try { return JSON.parse(localStorage.getItem('eye-coins')) || { n: 0, used: [] }; } catch { return { n: 0, used: [] }; } })();
 const savePurse = () => { try { localStorage.setItem('eye-coins', JSON.stringify(purse)); } catch {} };
 // Nobody who's told him they're hurting ever gets asked for money. Not in that visit, not on any button.
@@ -1422,7 +1422,7 @@ function price() { const t = free() || purse.n > 0 ? 'Tell my fortune' : PAY ? '
 function takeCoin() {
   const id = new URLSearchParams(location.search).get('coin'); if (!id) return;
   history.replaceState(null, '', location.pathname);
-  if (!/^cs_(live|test)_\w{10,}$/.test(id) || purse.used.includes(id)) return;
+  if (!/^cs_live_\w{10,}$/.test(id) || purse.used.includes(id)) return;
   purse.used.push(id); purse.n++; savePurse(); $('m').textContent = 'Clink. Your dollar’s good here. Go ahead.';
 }
 async function fortune() {
