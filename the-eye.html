@@ -117,13 +117,13 @@ main::before{filter:hue-rotate(calc(var(--slip)*118deg)) saturate(calc(1 + var(-
 <g transform="translate(125 24) rotate(38)"><rect x="-7.5" y="-12" width="15" height="24" rx="7.5" fill="#d5d9dc" stroke="#3b3d42" stroke-width="1.2"/><path d="M-3.6 -9V9M0 -10.5V10.5M3.6 -9V9" stroke="#4a4d53" stroke-width="1.3"/><rect x="-8.2" y="-1.9" width="16.4" height="3.8" rx="1" fill="#eef1f3" stroke="#3b3d42" stroke-width=".8"/></g>
 </svg><div id="drapes" aria-hidden="true"><i></i><i></i></div></div>
 <div id="stage">
- <div id="home"><div class="r"><button id="ask">Tell my fortune, $1</button><button id="talk">Talk to me</button></div><div class="r"><button id="know">Get to know me</button><button id="mind">Read my mind</button></div><p id="m" aria-live="polite">Drag the glass to turn it.</p>
+ <div id="home"><div class="r"><button id="ask">Tell my fortune, $2</button><button id="talk">Talk to me</button></div><div class="r"><button id="know">Get to know me</button><button id="mind">Read my mind</button></div><p id="m" aria-live="polite">Drag the glass to turn it.</p>
   <div class="r"><button id="g" aria-pressed="true">Look through the glass</button><button id="e" aria-pressed="false">Show the eye</button><button id="p" aria-pressed="true">Stop turning</button><button id="v" aria-pressed="false">Let it see me</button><button id="mine" hidden>Put my tickets away</button><button id="cur" aria-pressed="false">Pull the curtains</button><button id="snd">Turn sound off</button></div></div>
  <p id="say" aria-live="polite"></p>
  <section id="card" tabindex="-1" aria-live="polite"><canvas id="pic" width="160" height="160"></canvas><h2 id="head"></h2><p id="body"></p>
   <div class="r"><button id="keep">Keep this fortune</button><button id="let">Let it go</button></div><p id="note">Your ticket saves as a picture. Print it and cut it out.</p></section>
  <section id="chat"><p id="yours"></p><p id="he" aria-live="polite"></p><form id="form"><input id="words" maxlength="400" autocomplete="off" placeholder="Say something" aria-label="Say something to the Eye"><button id="send">Say it</button></form>
-  <div class="r"><button id="ckn">Get to know me</button><button id="cfort">Tell my fortune, $1</button><button id="cdone">That’s all</button></div></section>
+  <div class="r"><button id="ckn">Get to know me</button><button id="cfort">Tell my fortune, $2</button><button id="cdone">That’s all</button></div></section>
  <section id="read"><p id="score"></p><p id="mline" aria-live="polite"></p><div class="r"><button id="pa">Left</button><button id="pb">Right</button></div><div class="r"><button id="mdone">That’s all</button><button id="forget" hidden>Forget me</button></div></section>
  <div id="slot" aria-hidden="true"><i></i><div id="feed"><canvas id="ticket"></canvas></div></div>
 </div></main><script type="module">
@@ -817,6 +817,16 @@ const SHELF = [
     'Eat something. Sleep. Then decide. Half the big questions are lunch.',
     'Melville wrote, “I promise nothing complete; because any human thing supposed to be complete, must for that very reason infallibly be faulty.” So quit waiting till it’s perfect.',
     'Aesop’s fox couldn’t reach the grapes, so he said they were sour. Watch out for the things you’ve been calling sour.']],
+  ['fortune', /\b(is|are) (fortune ?tell(ing|ers?)|psychics?|tarot( cards?)?|astrology|horoscopes?|palm read(ing|ers?)|crystal balls?|mediums) (real|true|fake|legit|a scam|accurate)\b|\bhow (does|do) (fortune ?tell(ing|ers?)|psychics?|tarot) work\b|\bcan (you|anybody|anyone|people|psychics) (really )?(see|tell|predict) the future\b|\bdo you (believe in|really) (fortune ?telling|psychics|tarot|astrology|see the future)\b|\bwhat('?s| is) fortune ?telling\b/, [
+    'I’m a fortune teller, so take this for what it’s worth. Nobody’s ever shown they can see what’s coming. What a good card does is ask you something you’ve been ducking. That part’s real.',
+    'It’s about the oldest job there is. They used bones, birds, smoke, tea leaves and sheep livers. Everybody wants to know, and nobody ever does. I like people for asking, though.',
+    'Watch how it works on you. The card says something wide open, and your own head runs in and fills it up. You’re the one telling the fortune. I’m just holding the light.',
+    'One rule. If anybody ever says you’ve got a curse and it costs more money to take it off, get up and leave. There’s no curse. There’s just the bill.']],
+  ['mystic', /\bwhat('?s| is) (mysticism|a mystic|enlightenment|a spiritual (experience|awakening))\b|\b(tell me about|do you know (about|any)?) ?(mysticism|mystics|the occult|enlightenment)\b|\b(had|have) a (spiritual|mystical|religious) (experience|awakening)\b/, [
+    'It’s when somebody feels like the wall between them and everything else went thin for a minute. William James collected hundreds of those stories. The first thing they’ve all got in common is that nobody can explain it afterward.',
+    'William James said our regular everyday mind is only one kind, and all around it, “parted from it by the filmiest of screens,” there’s other kinds. He taught at Harvard, so they had to let him say it.',
+    'Every religion’s got a few of them. Rumi, Teresa of Avila, the Kabbalah folks, the Zen folks. They lived in different places and different centuries, and they mostly didn’t know about each other. A lot of them come back saying it was love. Make of that what you will.',
+    'A good sign it was the real thing is that you’re kinder on Tuesday. If it just made you feel special, I’d let it sit a while.']],
   ['think', /\bcritical(ly)? think(ing)?\b|\bhow (do|can|should) (i|you|we) (know|tell) (what'?s|what is|if (something|it|this|that)('?s| is)?) (true|real|fake|a lie|lying)\b|\bthink (better|clearly|for myself)\b|\b(fake news|misinformation|conspiracy theor(y|ies)|who (do|can|should) (i|you|we) (trust|believe))\b|\bhow (do|can) i (stop|not) (getting|get|being) (fooled|tricked|scammed)\b/, [
     'John Dewey said thinking starts when you hit a fork in the road. If you never stop at the fork, you’re not thinking, you’re just driving. His rule was “judgment suspended during further inquiry.” That’s a fancy way to say hang on a minute.',
     'Three questions, and they fit in your pocket. How do they know that? Who gets paid if I believe it? And what would change my mind? If nothing would, that’s not thinking anymore, that’s just rooting for a team.',
@@ -861,6 +871,20 @@ const PEOPLE = [
   [/\bbuddh(a|ism|ist)\b/, ['He was a prince, the story goes, who’d never seen anybody old or sick. Then he did, all in a few days, and he walked away from the palace to figure it out. He sat under a tree till he had something.', 'What he had was this: things change, holding on hurts, and there’s a way to live that hurts less. That’s the short one.']],
   [/\bwilliam james\b/, ['American. He was about the first one to teach psychology over here. He said act like the person you want to be, and the feeling will catch up with you.']],
   [/\bemerald tablet\b/, ['A little old text the alchemists went nuts over. As above, so below. They figured the sky and a drop of water run on the same rules. Isaac Newton did his own translation of it, late at night, and didn’t tell people.']],
+  [/\btarot( cards?)?\b/, ['It started out as a card game in Italy, in the 1400s. Nobody told fortunes with it for about three hundred years. Then somebody in France decided it was ancient and secret, and it stuck.', 'The pictures most people know came out around 1910. A fella named Waite had the ideas, and a woman named Pamela Colman Smith drew all seventy-eight cards. She hardly got paid and he got the name on the box. Remember her name.', 'The Death card hardly ever means death. It means something’s over. The Fool’s the first card, walking off a cliff with a little dog, happy as can be. That’s everybody who ever started anything.']],
+  [/\bpalm(istry| read(ing|er)s?)\b/, ['They look at the lines in your hand. Heart line, head line, life line. A long life line doesn’t mean a long life, so quit checking.', 'An old hand will tell you some true things. Whether you dig ditches, play guitar, or chew your nails. A good palm reader’s mostly reading that, and your face.']],
+  [/\bastrolog(y|er)s?\b|\bhoroscopes?\b|\bzodiac\b/, ['It comes from Babylon, more than two thousand years ago. They kept such good notes on the sky that real astronomy grew out of it. The notes were right. What it all meant for your love life, not so much.', 'Kepler figured out how the planets really move, and he did horoscopes on the side to pay the rent. I don’t hold it against him.', 'There’s an old story about an astrologer named Tibertus. He told another man’s fortune, and then the man asked him to do his own. You can guess how that turned out.']],
+  [/\btea lea(f|ves)\b/, ['You drink the tea, turn the cup over, and look at what’s stuck. A bird’s good news. A snake isn’t. Folks in England used to do it to find out if they’d get a good harvest, or who they’d marry. It’s cheap, and you get tea out of it.']],
+  [/\bi ?ching\b|\bbook of changes\b/, ['It’s Chinese, about three thousand years old. You toss coins, and they point you to one of sixty-four little pages. It never tells you what’s going to happen. It tells you what kind of moment you’re in, and how a decent person would stand in it. I respect that one.']],
+  [/\bnostradamus\b/, ['French, 1500s, a doctor. He wrote hundreds of little four-line poems about the future, all of them foggy. People go back after something happens and find the poem for it. Nobody ever finds it the week before.']],
+  [/\boracle\b|\bdelphi\b/, ['A priestess in Greece who sat over a crack in the ground and answered questions. Kings came to see her. One asked if he should go to war, and she said if he did, a great empire would fall. So he went. It was his.', 'And carved right there on the wall, on the way in, it said know thyself. They told you the answer before you even got to the window.']],
+  [/\bcrystal balls?\b|\b(john )?dee\b|\bscrying\b/, ['That’s called scrying. Looking into something shiny till you see something. John Dee did it for Queen Elizabeth, the first one. He had the biggest library in England, and a black mirror made out of volcano glass. It’s in a museum now.', 'Stare into a dark mirror long enough and your eyes get bored and start making things up. Faces, mostly. I’m not saying don’t try it. I’m saying turn a lamp on after.']],
+  [/\bouija( boards?)?\b/, ['It came out in 1890, as a parlor game. There’s no trick in the board. It’s your own fingers, pushing without telling you. Put a blindfold on everybody and it can’t spell. That’s spookier than a ghost, if you ask me.']],
+  [/\bmother shipton\b/, ['An English witch, if she was ever real at all. They say she was born in a cave. When London burned in 1666, some folks wouldn’t help put it out, because she’d said it was supposed to burn. Think about that one.']],
+  [/\brumi\b/, ['Persian poet, 1200s. He was a respectable teacher till he met a wild old wanderer named Shams, and it turned him inside out. When Shams disappeared, he started spinning in circles and poems came out. Thousands of them. Nearly all of them are about missing somebody.']],
+  [/\bkabbalah\b/, ['It’s the secret garden part of Judaism. They draw a tree with ten lights on it, for how something that goes on forever could make something as small as a sandwich. The old rule was you weren’t supposed to start till you were forty and had a family. Something to hold you down.']],
+  [/\balchem(y|ists?)\b/, ['They were trying to turn lead into gold, and live forever. They never got either one. But they got glassware, acids, and pretty much the start of chemistry. A lot of them said the lead was really you.']],
+  [/\bmackay\b|\bpopular delusions\b|\bmadness of crowds\b/, ['Charles Mackay, 1841. A big fat book about every dumb thing a crowd ever did. Tulips, witch hunts, fortune tellers. He said men think in herds, and “they go mad in herds, while they only recover their senses slowly, and one by one.” He’s got a chapter on my line of work. It’s not flattering.']],
   [/\b(john )?dewey\b|\bhow we think\b/, ['American, a schoolteacher first. In 1910 he wrote How We Think, for other teachers. He said you don’t think because somebody told you to, you think because something’s bugging you.', 'He said real thinking’s a little bit painful, because you have to stand there not knowing. Most folks grab the first answer just to make it stop.', 'His word for it was “judgment suspended during further inquiry.” I just say hold your horses.']],
   [/\b(francis )?bacon\b|\bnovum organum\b/, ['The English fella, not the breakfast. In 1620 he wrote a book on all the ways our own heads fool us. He called them idols. Four of them.', 'Here’s his four. The ones everybody’s got, just from being people. The ones that are only yours. The ones that come from sloppy words. And the ones you got from some big fancy idea you never checked.', 'The story goes he stuffed a chicken with snow to see if cold would keep it, caught a chill, and died. So he believed in testing things, anyway.']],
   [/\beuclid\b/, ['Greek, about 2,300 years ago. He started with a handful of things nobody’d argue with, and built all of geometry on top, one proved step at a time. People learned math out of that same book for about two thousand years.', 'They say a king asked him if there was an easier way to learn it, and Euclid told him there’s no royal road. I like a man who’ll say that to a king.', 'He proved you’ll never run out of prime numbers. Say you’ve got a list of all of them. Multiply them all together and add one. Whatever divides that isn’t on your list. It’s about four lines, and nobody’s ever going to break it.']],
@@ -875,7 +899,7 @@ const PEOPLE = [
   [/\bthe outsiders\b/, ['Oh, that’s a good one. A teenager wrote it. S.E. Hinton, and she started it when she was fifteen. I can’t read it to you, it’s still hers. But if somebody hands you that book, read it.']],
 ];
 const READ = /\b(have you|do you|you) (ever )?(read|like (to read|reading)|know) (any |a )?(books?|anything)?\b.*\b(books?|read|anything)\b|\bwhat (books?|have you read|are you reading|do you read)\b|\bfavou?rite book\b|\byour (book ?shelf|books)\b/;
-const READS = ['I’ve got a shelf back here. Aristotle, Plato, Marcus Aurelius, Epictetus, Seneca, the Tao, Thoreau, Montaigne, Aesop, Ben Franklin, Frederick Douglass, a fella named Dewey on how to think, and a real long one about a whale. Pick one and I’ll tell you about it.', 'Moby-Dick, if you made me pick. I’ve got nothing but time and it needs all of it. What’s yours?', 'I’ve got a few old ones. Somebody left them. Ask me about Thoreau, or that emperor.'];
+const READS = ['I’ve got a shelf back here. Aristotle, Plato, Marcus Aurelius, Epictetus, Seneca, the Tao, Thoreau, Montaigne, Aesop, Ben Franklin, Frederick Douglass, a fella named Dewey on how to think, a few on tarot and crystal balls, and a real long one about a whale. Pick one and I’ll tell you about it.', 'Moby-Dick, if you made me pick. I’ve got nothing but time and it needs all of it. What’s yours?', 'I’ve got a few old ones. Somebody left them. Ask me about Thoreau, or that emperor.'];
 /* ---------- what he knows. All of it is inside this page. Nothing gets looked up anywhere ---------- */
 const KNOW = { words: null, anti: {}, rhyme: [], places: [] };
 async function openBooks() {
@@ -1412,25 +1436,25 @@ function mode(name) { document.body.dataset.mode = name; }
 // The cards are shuffled, but he leans toward the ones that sound like you.
 function draw1() { const m = brain.lean(); if (!deck.length) deck = FORTUNES.map((_, i) => i); deck.sort(() => Math.random() - .5); const at = deck.map((i) => Math.random() + .45 * (m[FORTUNES[i][0]] || 0)), k = at.indexOf(Math.max(...at)); return FORTUNES[deck.splice(k, 1)[0]]; }
 
-/* ---------- a dollar a fortune. Talking to him is always free ---------- */
-const PAY = 'https://buy.stripe.com/aFa8wO2Pi74AcGreouaVa00';   // the Stripe payment link goes here. It sends people back to this page with ?coin={CHECKOUT_SESSION_ID}
+/* ---------- two dollars a fortune. Talking to him is always free ---------- */
+const PAY = 'https://buy.stripe.com/8x29ASblO0GcgWH0xEaVa01';   // the Stripe payment link goes here. It sends people back to this page with ?coin={CHECKOUT_SESSION_ID}
 const purse = (() => { try { return JSON.parse(localStorage.getItem('eye-coins')) || { n: 0, used: [] }; } catch { return { n: 0, used: [] }; } })();
 const savePurse = () => { try { localStorage.setItem('eye-coins', JSON.stringify(purse)); } catch {} };
 // Nobody who's told him they're hurting ever gets asked for money. Not in that visit, not on any button.
 const free = () => him.me.care > 0;
-function price() { const t = free() || purse.n > 0 ? 'Tell my fortune' : PAY ? 'Tell my fortune, $1' : 'Fortunes: opening soon'; ask.textContent = t; $('cfort').textContent = t; }
+function price() { const t = free() || purse.n > 0 ? 'Tell my fortune' : PAY ? 'Tell my fortune, $2' : 'Fortunes: opening soon'; ask.textContent = t; $('cfort').textContent = t; }
 function takeCoin() {
   const id = new URLSearchParams(location.search).get('coin'); if (!id) return;
   history.replaceState(null, '', location.pathname);
   if (!/^cs_live_\w{10,}$/.test(id) || purse.used.includes(id)) return;
-  purse.used.push(id); purse.n++; savePurse(); $('m').textContent = 'Clink. Your dollar’s good here. Go ahead.';
+  purse.used.push(id); purse.n++; savePurse(); $('m').textContent = 'Clink. Your money’s good here. Go ahead.';
 }
 async function fortune() {
   if (busy) return;
   if (free()) return tell();
   if (purse.n > 0) { purse.n--; savePurse(); price(); return tell(); }
   if (!PAY) { $('m').textContent = 'The coin slot opens soon. Talk to him, that’s free.'; return; }
-  $('m').textContent = 'Put your dollar in...'; location.href = PAY;
+  $('m').textContent = 'Put your two dollars in...'; location.href = PAY;
 }
 async function tell() {
   if (busy) return; busy = true; mode('talk'); showGlass(true); showEye(true); wake(); noise.start(); hum(true);
