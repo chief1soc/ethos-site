@@ -1,0 +1,17 @@
+{
+  "name": "The Eye That Sees You",
+  "short_name": "The Eye",
+  "description": "A fortune machine that talks. Published by Ethos Creative Works.",
+  "id": "./the-eye.html",
+  "start_url": "./the-eye.html",
+  "scope": "./the-eye.html",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#14060b",
+  "theme_color": "#14060b",
+  "icons": [
+    { "src": "eye-icons/eye-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "eye-icons/eye-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "eye-icons/eye-mask-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
