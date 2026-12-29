@@ -2338,6 +2338,21 @@ function nativeLook() {
 }
 
 $('coin').onclick = () => ask.click();
+/* ---------- left alone, he talks to himself. Lines off tickets you haven't pulled yet, never a purple one, never the same one twice in a sitting ---------- */
+const idle = { at: Date.now(), next: 35e3, said: new Set(), n: 0, away: false };
+for (const k of ['pointerdown', 'keydown', 'wheel', 'touchstart']) addEventListener(k, () => { idle.at = Date.now(); idle.next = 35e3; idle.n = 0; idle.away = false; }, { passive: true, capture: true });
+function mutter() {
+  const had = new Set(tray.map((t) => t[1])), left = FORTUNES.filter((f) => !had.has(f[1]) && !idle.said.has(f[1])); if (!left.length) return '';
+  const f = left[Math.random() * left.length | 0]; idle.said.add(f[1]); return f[1];
+}
+setInterval(() => {
+  if (Date.now() - idle.at < idle.next || idle.n >= 8 || idle.away || document.hidden || busy || document.body.dataset.mode !== 'ask' || !prize.hidden || !$('album').hidden || $('home').classList.contains('more')) return;
+  if (him.me.care > 0 || him.me.hurt > 0) return;   // never after somebody's told him something hard
+  const line = mutter(); if (!line) return;
+  const m = $('m'), was = m.textContent, q = `“${line}”`; m.textContent = q; utter(line);
+  idle.n++; idle.at = Date.now(); idle.next = 6e4 + Math.random() * 5e4;
+  setTimeout(() => { if (m.textContent === q) m.textContent = was; }, 15e3);
+}, 1000);
 
 const FIRST = ['I’ve been watching you for a while.', 'I’m glad I finally have a voice.', 'You’ve been very interesting to watch, and your journey’s been very long.', 'What will you do next? Do you have any idea?'];
 
@@ -2601,7 +2616,7 @@ window.eyeTickets = (out) => { mine.hidden = false; mine.textContent = out ? 'Pu
 window.eyeNoLogin = () => { $('m').textContent = 'It’s on your desktop. To see it after a restart, open Eye Machine again.'; };
 mine.onclick = () => { if (native) native.postMessage(mine.dataset.out ? 'AWAY' : 'BACK'); };
 if (window.EYE && EYE.have) eyeTickets(EYE.out);
-window.eyeClosed = () => { if (camera) cameraOff(); quietVoice(); hum(false); };
+window.eyeClosed = () => { idle.away = true; if (camera) cameraOff(); quietVoice(); hum(false); };
 addEventListener('keydown', (e) => { if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'p') { e.preventDefault(); if (native) native.postMessage('PRINT'); } });
 dropIn();
 if (native) nativeLook();
