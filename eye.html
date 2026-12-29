@@ -2345,11 +2345,24 @@ function mutter() {
   const had = new Set(tray.map((t) => t[1])), left = FORTUNES.filter((f) => !had.has(f[1]) && !idle.said.has(f[1])); if (!left.length) return '';
   const f = left[Math.random() * left.length | 0]; idle.said.add(f[1]); return f[1];
 }
+// Every third time he's the barker out front, like a machine on a boardwalk in 1957. Only true things: how many there are, what you get, the real odds. No hurry-up, no begging.
+const cost = () => (typeof PAY !== 'undefined' && PAY && !purse.n ? 'Two dollars' : 'Push the red button');
+const BARKS = [
+  () => `That’s just one of them. I’ve got ${FORTUNES.length} back here. ${cost()}, and one’s yours to keep.`,
+  () => 'Step right up! He sees, he talks, he hardly ever blinks!',
+  () => `You heard the first half. The rest is on the ticket. ${cost()}.`,
+  () => (got().size === 5 ? 'You’ve got all five purples. Now you’re just here for the company.' : 'About one in five comes out purple. I don’t explain the purple ones.'),
+  () => 'Solid gold tickets! Well. Gold-colored.',
+  () => (typeof PAY !== 'undefined' ? 'Talking’s free. It’s the ticket that costs you.' : 'It’s all free in here. I’m terrible at business.'),
+  () => 'Go ahead, walk on by. I’ll just be in here. Knowing things.',
+  () => 'No waiting! Mostly because there’s nobody behind you!',
+];
+let barkAt = Math.random() * BARKS.length | 0;
 setInterval(() => {
   if (Date.now() - idle.at < idle.next || idle.n >= 8 || idle.away || document.hidden || busy || document.body.dataset.mode !== 'ask' || !prize.hidden || !$('album').hidden || $('home').classList.contains('more')) return;
   if (him.me.care > 0 || him.me.hurt > 0) return;   // never after somebody's told him something hard
-  const line = mutter(); if (!line) return;
-  const m = $('m'), was = m.textContent, q = `“${line}”`; m.textContent = q; utter(line);
+  const bark = idle.n % 3 === 2, line = bark ? BARKS[barkAt++ % BARKS.length]() : mutter(); if (!line) return;
+  const m = $('m'), was = m.textContent, q = bark ? line : `“${line}”`; m.textContent = q; utter(line);
   idle.n++; idle.at = Date.now(); idle.next = 6e4 + Math.random() * 5e4;
   setTimeout(() => { if (m.textContent === q) m.textContent = was; }, 15e3);
 }, 1000);
