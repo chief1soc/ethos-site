@@ -842,6 +842,10 @@ const meat = (s) => [...new Set((s.toLowerCase().match(/[a-z']{3,}/g) || []).fil
 function heed(text, t, me) {
   if (/\b(i|i'?ve|we) (was|were|been|have been|did|got|spent|went|just got out|got out|sat)\b.{0,24}\b(in |to |out of |from )?(a |the )?(jail|prison|locked up|behind bars|juvie|cell)\b/.test(t) && !/\b(game|monopoly|movie|book|visit\w*|work\w*)\b/.test(t)) { me.lesson = me.turns; me.asked = null; me.th = null; me.soft = me.turns; return me.ways.noask ? 'Okay. I don’t think any different of you. You’re here, and you’re talking, and that counts for a lot.' : 'Okay. I don’t think any different of you. What did you hold on to in there?'; }
   if (/\bmy \w+('?s| is| got| went| was)\b.{0,16}\b(jail|prison|locked up|behind bars|arrested)\b/.test(t)) { me.lesson = me.turns; me.asked = null; me.th = null; me.soft = me.turns; return me.ways.noask ? 'That’s hard on everybody who loves them. You’re doing some of that time too, and nobody counts it.' : 'That’s hard on everybody who loves them. You end up doing some of the time too, and nobody counts it. How are you holding up?'; }
+  // the show, or a fella named Earl
+  { const E = typeof SONGBOOK !== 'undefined' && SONGBOOK.find((x) => /earl hickey/.test(x[1].source)), show = () => { if (/^earl$/i.test(me.name || '')) me.name = me.wasname || ''; me.lesson = me.turns; me.asked = null; me.th = null; const u = me.eshow = (me.eshow || 0) + 1; return E[2][(u - 1) % E[2].length]; };
+    if (E && me.earl && me.turns - me.earl === 1) { me.earl = 0; if (/\b(show|tv|series|television|program)\b/.test(t)) return show(); if (/\b(me|mine|my name|name|yes|yeah|both|real)\b/.test(t)) { me.name = 'Earl'; me.lesson = me.turns; return 'Well, all right, Earl. I bet you’ve heard about that show your whole life. What’s on your mind?'; } }
+    if (E && /\bmy name is earl\b/.test(t)) { if (/^my name is earl[.! ]*$/.test(t)) { if (/^earl$/i.test(me.name || '')) me.name = me.wasname || ''; me.earl = me.turns; me.lesson = me.turns; return 'Is that you, or are we talking about the show?'; } if (/\b(show|watch\w*|love|like|about|seen|tv|episode|know|funny|favorite)\b/.test(t)) return show(); } }
   const W = me.ways, bad = () => { if (me.last && !/911|988|1-800/.test(me.last)) { const k = KEYOF(me.last); W.bad = [...(W.bad || []).filter((x) => x !== k), k].slice(-80); } W.n = (W.n || 0) + 1; me.asked = null; me.th = null; me.sol = null; me.les = null; me.nost = null; me.soft = me.turns; me.lesson = me.turns; me.play = 'stop'; };
   if (/\b(stop|quit|don'?t|no more|enough)\b.*\b(988|911|hotline|crisis line|suicide (thing|line|stuff))\b/.test(t)) { me.lesson = me.turns; return 'That’s the one thing I won’t turn off. I’d rather bug you than lose somebody. Everything else, you tell me how you want it.'; }
   // He just got told off for being cute. So for a while he's only gentle, whatever he hears
@@ -3033,7 +3037,7 @@ function Talker(old) {
 
   function answer(raw) {
     const text = raw.trim().slice(0, 400), t = flat(text); if (!t) return 'You can just sit here if you want. I don’t mind quiet.';
-    me.turns++; const EAR = typeof listen === 'object' && Sense.ready() ? listen : null; if (EAR) EAR.meet(text, t, me);
+    me.turns++; me.wasname = me.name; const EAR = typeof listen === 'object' && Sense.ready() ? listen : null; if (EAR) EAR.meet(text, t, me);
     // Fire, blood, somebody not breathing. If they've already told him they might hurt themselves, that conversation keeps going instead.
     if (typeof emergency === 'function' && TOOK.test(t) && !FOODISH.test(t) && !PASTISH.test(t)) { me.care = 1; me.took = 1; me.asked = null; me.th = null; me.deep = null; return TOOKSAY; }
     if (typeof teach === 'function' && !me.care && me.les && me.les.id === 'noone' && ![CRISIS, QUIET, ASKING, SEXUAL, ABUSE].some((x) => x.test(t))) { const s = teach(t, me); if (s) { me.asked = null; me.th = null; me.deep = null; me.lesson = me.turns; return s; } }
