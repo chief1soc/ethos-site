@@ -115,7 +115,7 @@ body{--slip:0;transition:--slip 9s ease-in-out}#cab{filter:hue-rotate(calc(var(-
 [data-mode=bed] #bulbs,[data-mode=lib] #bulbs{opacity:.25;transition:opacity 4s}[data-mode=bed] *{animation-play-state:paused!important}
 #night{position:fixed;inset:0;z-index:60;border:0;border-radius:0;background:#000;color:#8d7a68;font:inherit;font-size:16px;opacity:0;visibility:hidden;cursor:pointer;padding:30px;transition:opacity 1.2s,visibility 1.2s}body.lights #night{opacity:1;visibility:visible;transition:opacity 25s linear,visibility 0s}
 @media (max-height:700px){#bed{gap:7px;padding:10px 12px}#bedpage{min-height:120px}#bed .r span{width:auto}}@media (prefers-reduced-motion:reduce){body.lights #night{transition:opacity 25s linear}}
-@media (max-width:400px){#home .r.b{gap:4px}#stage #home .r.b button{font-size:11.5px;padding:2px 3px}}
+@media (max-width:400px),(max-height:600px){#home .r.b{gap:4px}#stage #home .r.b button{font-size:min(11.5px,calc(35*var(--u)));padding:2px 3px}}
 body.locked #home #ask{filter:grayscale(.75) brightness(.55)}
 #golds i{border-left:1.5px dotted #1d0c0a;border-right:1.5px dotted #1d0c0a}
 #purps button:not(.on)::after{content:attr(data-n);color:#a98fce;font-size:clamp(12px,calc(30*var(--u)),17px)}
