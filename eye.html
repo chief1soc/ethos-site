@@ -3519,21 +3519,41 @@ function draw1() {
 function nextNo() { if (native) return kept + 1; let n = tray.reduce((a, t) => Math.max(a, t.n), 0) + 1; try { n = (+localStorage.getItem('eye-no') || 0) + 1; localStorage.setItem('eye-no', n); } catch { /* private window */ } return n; }
 /* ---------- two dollars a fortune. Talking to him is always free ---------- */
 const PAY = 'https://buy.stripe.com/test_fZu7sKdvZe8EbRJdK16AM00';   // the Stripe payment link goes here. It sends people back to this page with ?coin={CHECKOUT_SESSION_ID}
-const purse = (() => { try { return JSON.parse(localStorage.getItem('eye-coins')) || { n: 0, used: [] }; } catch { return { n: 0, used: [] }; } })();
-const savePurse = () => { try { localStorage.setItem('eye-coins', JSON.stringify(purse)); } catch {} };
+// The checkout itself can only be verified on a server. Here, keep whole coins, one for each checkout he remembers.
+const cleanPurse = (p) => {
+  if (!p || typeof p !== 'object' || Array.isArray(p)) return { n: 0, used: [] };
+  // Both pages share this purse, and eye.html uses Stripe's test checkout.
+  const used = Array.isArray(p.used) ? [...new Set(p.used.filter((id) => typeof id === 'string' && /^cs_(live|test)_\w{10,}$/.test(id)))] : [];
+  const n = Number.isSafeInteger(p.n) ? Math.min(used.length, Math.max(0, p.n)) : 0;
+  return { n, used };
+};
+const loadPurse = () => { try { return cleanPurse(JSON.parse(localStorage.getItem('eye-coins'))); } catch { return { n: 0, used: [] }; } };
+const purse = loadPurse();
+let purseSaved = true;
+const savePurse = () => { Object.assign(purse, cleanPurse(purse)); try { localStorage.setItem('eye-coins', JSON.stringify(purse)); purseSaved = true; } catch { purseSaved = false; } };
+// Another tab may have taken or spent a coin since this one opened.
+const syncPurse = () => {
+  if (!purseSaved) return;
+  let raw; try { raw = localStorage.getItem('eye-coins'); } catch { return; }
+  let p = null; try { p = JSON.parse(raw); } catch { /* broken saved data */ }
+  Object.assign(purse, cleanPurse(p));
+};
+addEventListener('storage', (e) => { if (e.key === 'eye-coins' || e.key === null) price(); });
 // Nobody who's told him they're hurting ever gets asked for money. Not in that visit, not on any button.
 const free = () => him.me.care > 0;
-function price() { const t = free() || purse.n > 0 ? 'Tell my fortune' : PAY ? 'Tell my fortune, $2' : 'Fortunes: opening soon'; ask.textContent = t; $('cfort').textContent = t; }
+function price() { syncPurse(); const t = free() || purse.n > 0 ? 'Tell my fortune' : PAY ? 'Tell my fortune, $2' : 'Fortunes: opening soon'; ask.textContent = t; $('cfort').textContent = t; }
 function takeCoin() {
   const id = new URLSearchParams(location.search).get('coin'); if (!id) return;
   history.replaceState(null, '', location.pathname);
+  syncPurse();
   if (!/^cs_(live|test)_\w{10,}$/.test(id) || purse.used.includes(id)) return;
   purse.used.push(id); purse.n++; savePurse(); $('m').textContent = 'Clink. Your money’s good here. Go ahead.';
 }
 async function fortune() {
   if (busy) return;
+  syncPurse();
   if (free()) return tell();
-  if (purse.n > 0) { purse.n--; savePurse(); price(); return tell(); }
+  if (Number.isSafeInteger(purse.n) && purse.n >= 1) { purse.n--; savePurse(); price(); return tell(); }
   if (!PAY) { $('m').textContent = 'The coin slot opens soon. Talk to him, that’s free.'; return; }
   $('m').textContent = 'Put your two dollars in...'; location.href = PAY;
 }
