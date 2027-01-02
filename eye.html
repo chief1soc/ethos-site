@@ -1259,7 +1259,7 @@ const PEOPLE = [
   [/\bthe outsiders\b/, ['Oh, that’s a good one. A teenager wrote it. S.E. Hinton, and she started it when she was fifteen. I can’t read it to you, it’s still hers. But if somebody hands you that book, read it.']],
 ];
 const READ = /\b(have you|do you|you) (ever )?(read|like (to read|reading)|know) (any |a )?(books?|anything)?\b.*\b(books?|read|anything)\b|\bwhat (books?|have you read|are you reading|do you read)\b|\bfavou?rite book\b|\byour (book ?shelf|books)\b/;
-const READS = ['I’ve got a shelf back here. Plato and that bunch, a pile of fables and poems, the Buddha, the Bible, the Quran, the Tao, both Alices, Oz, Dracula, Poe, all of Lovecraft, the old Greeks, a few on tarot, and a real long one about a whale. Pick one and I’ll tell you about it.', 'Moby-Dick, if you made me pick. I’ve got nothing but time and it needs all of it. What’s yours?', 'I’ve got a few old ones. Somebody left them. Ask me about Thoreau, or that emperor.'];
+const READS = ['I’ve got a shelf back here. Aesop’s Fables, Grimms’ Fairy Tales, The Arabian Nights, The Tao Teh King, The Art of War, The Velveteen Rabbit, and Moby-Dick, a real long one about a whale. Pick one and I’ll tell you about it.', 'Moby-Dick, if you made me pick. I’ve got nothing but time and it needs all of it. What’s yours?', 'I’ve got a few old ones. Somebody left them. Ask me about Aesop’s Fables, or The Arabian Nights.'];
 /* ---------- fables, parables, short stories, poems, and the thinkers he didn't have yet. Told in his own words. Anything in quotes is old enough to be everybody's ---------- */
 // kind, what they'd call it, [the telling, what he thinks about it]. A kind with x in it only comes up if somebody asks for it by name.
 const TALES = [
@@ -3519,21 +3519,41 @@ function draw1() {
 function nextNo() { if (native) return kept + 1; let n = tray.reduce((a, t) => Math.max(a, t.n), 0) + 1; try { n = (+localStorage.getItem('eye-no') || 0) + 1; localStorage.setItem('eye-no', n); } catch { /* private window */ } return n; }
 /* ---------- two dollars a fortune. Talking to him is always free ---------- */
 const PAY = 'https://buy.stripe.com/test_fZu7sKdvZe8EbRJdK16AM00';   // the Stripe payment link goes here. It sends people back to this page with ?coin={CHECKOUT_SESSION_ID}
-const purse = (() => { try { return JSON.parse(localStorage.getItem('eye-coins')) || { n: 0, used: [] }; } catch { return { n: 0, used: [] }; } })();
-const savePurse = () => { try { localStorage.setItem('eye-coins', JSON.stringify(purse)); } catch {} };
+// The checkout itself can only be verified on a server. Here, keep whole coins, one for each checkout he remembers.
+const cleanPurse = (p) => {
+  if (!p || typeof p !== 'object' || Array.isArray(p)) return { n: 0, used: [] };
+  // Both pages share this purse, and eye.html uses Stripe's test checkout.
+  const used = Array.isArray(p.used) ? [...new Set(p.used.filter((id) => typeof id === 'string' && /^cs_(live|test)_\w{10,}$/.test(id)))] : [];
+  const n = Number.isSafeInteger(p.n) ? Math.min(used.length, Math.max(0, p.n)) : 0;
+  return { n, used };
+};
+const loadPurse = () => { try { return cleanPurse(JSON.parse(localStorage.getItem('eye-coins'))); } catch { return { n: 0, used: [] }; } };
+const purse = loadPurse();
+let purseSaved = true;
+const savePurse = () => { Object.assign(purse, cleanPurse(purse)); try { localStorage.setItem('eye-coins', JSON.stringify(purse)); purseSaved = true; } catch { purseSaved = false; } };
+// Another tab may have taken or spent a coin since this one opened.
+const syncPurse = () => {
+  if (!purseSaved) return;
+  let raw; try { raw = localStorage.getItem('eye-coins'); } catch { return; }
+  let p = null; try { p = JSON.parse(raw); } catch { /* broken saved data */ }
+  Object.assign(purse, cleanPurse(p));
+};
+addEventListener('storage', (e) => { if (e.key === 'eye-coins' || e.key === null) price(); });
 // Nobody who's told him they're hurting ever gets asked for money. Not in that visit, not on any button.
 const free = () => him.me.care > 0;
-function price() { const t = free() || purse.n > 0 ? 'Tell my fortune' : PAY ? 'Tell my fortune, $2' : 'Fortunes: opening soon'; ask.textContent = t; $('cfort').textContent = t; }
+function price() { syncPurse(); const t = free() || purse.n > 0 ? 'Tell my fortune' : PAY ? 'Tell my fortune, $2' : 'Fortunes: opening soon'; ask.textContent = t; $('cfort').textContent = t; }
 function takeCoin() {
   const id = new URLSearchParams(location.search).get('coin'); if (!id) return;
   history.replaceState(null, '', location.pathname);
+  syncPurse();
   if (!/^cs_(live|test)_\w{10,}$/.test(id) || purse.used.includes(id)) return;
   purse.used.push(id); purse.n++; savePurse(); $('m').textContent = 'Clink. Your money’s good here. Go ahead.';
 }
 async function fortune() {
   if (busy) return;
+  syncPurse();
   if (free()) return tell();
-  if (purse.n > 0) { purse.n--; savePurse(); price(); return tell(); }
+  if (Number.isSafeInteger(purse.n) && purse.n >= 1) { purse.n--; savePurse(); price(); return tell(); }
   if (!PAY) { $('m').textContent = 'The coin slot opens soon. Talk to him, that’s free.'; return; }
   $('m').textContent = 'Put your two dollars in...'; location.href = PAY;
 }

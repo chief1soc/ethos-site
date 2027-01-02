@@ -1520,7 +1520,7 @@ const PEOPLE = [
   [/\bthe outsiders\b/, ['Oh, that’s a good one. A teenager wrote it. S.E. Hinton, and she started it when she was fifteen. I can’t read it to you, it’s still hers. But if somebody hands you that book, read it.']],
 ];
 const READ = /\b(have you|do you|you) (ever )?(read|like (to read|reading)|know) (any |a )?(books?|anything)?\b.*\b(books?|read|anything)\b|\bwhat (books?|have you read|are you reading|do you read)\b|\bfavou?rite book\b|\byour (book ?shelf|books)\b/;
-const READS = ['I’ve got a shelf back here. Plato and that bunch, a pile of fables and poems, the Buddha, the Bible, the Quran, the Tao, both Alices, Oz, Dracula, Poe, all of Lovecraft, the old Greeks, a few on tarot, and a real long one about a whale. Pick one and I’ll tell you about it.', 'Moby-Dick, if you made me pick. I’ve got nothing but time and it needs all of it. What’s yours?', 'I’ve got a few old ones. Somebody left them. Ask me about Thoreau, or that emperor.'];
+const READS = ['I’ve got a shelf back here. Aesop’s Fables, Grimms’ Fairy Tales, The Arabian Nights, The Tao Teh King, The Art of War, The Velveteen Rabbit, and Moby-Dick, a real long one about a whale. Pick one and I’ll tell you about it.', 'Moby-Dick, if you made me pick. I’ve got nothing but time and it needs all of it. What’s yours?', 'I’ve got a few old ones. Somebody left them. Ask me about Aesop’s Fables, or The Arabian Nights.'];
 /* ---------- fables, parables, short stories, poems, and the thinkers he didn't have yet. Told in his own words. Anything in quotes is old enough to be everybody's ---------- */
 // kind, what they'd call it, [the telling, what he thinks about it]. A kind with x in it only comes up if somebody asks for it by name.
 const TALES = [
@@ -3783,7 +3783,7 @@ function ticketOf(n) {
   return { 0: f[0], 1: f[1], 2: f[2], id: p >= 0 ? 'P' + (p + 1) : f.id, p, n, l: [...Array(6)].map(() => pool.splice(Math.random() * pool.length | 0, 1)[0]), d: new Date().toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' }) };
 }
 function stash(rec) {
-  if (owed) { owed = false; purse.n = Math.max(0, purse.n - 1); savePurse(); }
+  if (owed) { owed = false; syncPurse(); purse.n = Math.max(0, purse.n - 1); savePurse(); }
   tray.push(rec); if (rec.p >= 0) setTimeout(mailSend, 0); if (tray.length > 400) { const i = tray.findIndex((t) => !(t.p >= 0)); tray.splice(Math.max(0, i), 1); }
   const s = JSON.stringify(tray); if (native) native.postMessage('TRAY ' + s); else try { localStorage.setItem(TRAYKEY, s); } catch { /* private window */ }
 }
@@ -4179,17 +4179,36 @@ function mode(name) { document.body.dataset.mode = name; }
 function nextNo() { if (native) return kept + 1; let n = tray.reduce((a, t) => Math.max(a, t.n), 0) + 1; try { n = (+localStorage.getItem('eye-no') || 0) + 1; localStorage.setItem('eye-no', n); } catch { /* private window */ } return n; }
 /* ---------- two dollars a fortune. Talking to him is always free ---------- */
 const PAY = 'https://buy.stripe.com/8x29ASblO0GcgWH0xEaVa01';   // the Stripe payment link goes here. It sends people back to this page with ?coin={CHECKOUT_SESSION_ID}
-const purse = (() => { try { return JSON.parse(localStorage.getItem('eye-coins')) || { n: 0, used: [] }; } catch { return { n: 0, used: [] }; } })();
-const savePurse = () => { try { localStorage.setItem('eye-coins', JSON.stringify(purse)); } catch {} };
+// The checkout itself can only be verified on a server. Here, keep whole coins, one for each checkout he remembers.
+const cleanPurse = (p) => {
+  if (!p || typeof p !== 'object' || Array.isArray(p)) return { n: 0, used: [] };
+  // Both pages share this purse, and eye.html uses Stripe's test checkout.
+  const used = Array.isArray(p.used) ? [...new Set(p.used.filter((id) => typeof id === 'string' && /^cs_(live|test)_\w{10,}$/.test(id)))] : [];
+  const n = Number.isSafeInteger(p.n) ? Math.min(used.length, Math.max(0, p.n)) : 0;
+  return { n, used };
+};
+const loadPurse = () => { try { return cleanPurse(JSON.parse(localStorage.getItem('eye-coins'))); } catch { return { n: 0, used: [] }; } };
+const purse = loadPurse();
+let purseSaved = true;
+const savePurse = () => { Object.assign(purse, cleanPurse(purse)); try { localStorage.setItem('eye-coins', JSON.stringify(purse)); purseSaved = true; } catch { purseSaved = false; } };
+// Another tab may have taken or spent a coin since this one opened.
+const syncPurse = () => {
+  if (!purseSaved) return;
+  let raw; try { raw = localStorage.getItem('eye-coins'); } catch { return; }
+  let p = null; try { p = JSON.parse(raw); } catch { /* broken saved data */ }
+  Object.assign(purse, cleanPurse(p));
+};
+addEventListener('storage', (e) => { if (e.key === 'eye-coins' || e.key === null) price(); });
 // Nobody who's told him they're hurting ever gets asked for money. Not in that visit, not on any button.
 const free = () => him.me.care > 0 || him.me.hurt > 0;
 // Twelve coins is twenty-four dollars. After that his slot's shut for good and every fortune is free.
 const paidUp = () => purse.used.length >= MOST;
 let told2 = false;   // the plain facts come up once before the first trip to the pay page
-function price() { const t = free() || purse.n > 0 || paidUp() ? 'Tell my fortune' : PAY ? 'Tell my fortune, $2' : 'Fortunes: opening soon'; ask.textContent = t; $('cfort').textContent = t; }
+function price() { syncPurse(); const t = free() || purse.n > 0 || paidUp() ? 'Tell my fortune' : PAY ? 'Tell my fortune, $2' : 'Fortunes: opening soon'; ask.textContent = t; $('cfort').textContent = t; }
 function takeCoin() {
   const id = new URLSearchParams(location.search).get('coin'); if (!id) return;
   history.replaceState(null, '', location.pathname);
+  syncPurse();
   if (!/^cs_live_\w{10,}$/.test(id) || purse.used.includes(id)) return;
   purse.used.push(id); purse.n++; savePurse(); $('m').textContent = paidUp() ? 'Clink. That’s twenty-four dollars. Your money’s no good here anymore. From now on they’re free.' : 'Clink. Your money’s good here. Go ahead.';
 }
@@ -4197,8 +4216,9 @@ let owed = false;   // a coin's in the slot. It's spent when the ticket lands in
 async function fortune() {
   if (busy) return;
   if (ticketShut()) { $('m').textContent = lockLine(); return; }   // nobody pays, and no coin gets used, while the slot's shut
+  syncPurse();
   if (free()) return tell();
-  if (purse.n > 0) { owed = true; return tell(); }
+  if (Number.isSafeInteger(purse.n) && purse.n >= 1) { owed = true; return tell(); }
   if (paidUp()) return tell();
   if (!PAY) { $('m').textContent = 'The coin slot opens soon. Talk to him, that’s free.'; return; }
   if (!told2) { told2 = true; $('m').textContent = 'One ticket, $2. This is not the game. Iron and Acre is $20 and isn’t out yet. Purple tickets are add-ons for it.'; ask.textContent = $('cfort').textContent = 'Pay $2 for one ticket'; return; }
